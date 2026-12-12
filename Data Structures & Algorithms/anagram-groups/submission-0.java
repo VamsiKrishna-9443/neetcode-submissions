@@ -1,0 +1,21 @@
+class Solution {
+    public List<List<String>> groupAnagrams(String[] strs) {
+
+        Map<String, List<String>> map = new HashMap<>();
+
+        for (String word : strs) {
+
+            int[] freq = new int[26];
+
+            for (int i = 0; i < word.length(); i++) {
+                freq[word.charAt(i) - 'a']++;
+            }
+
+            String key = Arrays.toString(freq);
+
+            map.computeIfAbsent(key, k -> new ArrayList<>()).add(word);
+        }
+
+        return new ArrayList<>(map.values());
+    }
+}
